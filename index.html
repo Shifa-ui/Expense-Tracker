@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spendwise — Expense tracker</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="#overview"><span class="brandmark">S</span><span>Spendwise<small>PERSONAL FINANCE</small></span></a>
+<div class="side-label">WORKSPACE</div>
+<nav><a class="nav active" href="#overview"><span data-icon="grid"></span>Overview</a><a class="nav" href="#transactions"><span data-icon="list"></span>Transactions</a><a class="nav" href="#categories"><span data-icon="pie"></span>Categories</a></nav>
+<div class="side-bottom"><div class="avatar">P</div><div><strong>Personal workspace</strong><small>Stored on this device</small></div></div>
+</aside>
+<main id="overview">
+<header class="top"><div><div class="eyebrow"><span class="dot"></span> FINANCE DASHBOARD</div><h1>Expense overview</h1><p class="subtitle">A clear view of where your money goes.</p></div><button class="primary" id="add"><span data-icon="plus"></span> Add expense</button></header>
+<div class="period"><span data-icon="calendar"></span><label for="month">Viewing month</label><input id="month" type="month" aria-label="Viewing month"></div>
+<div id="sampleNotice" class="sample-notice" hidden>Sample expenses are included so you can explore the dashboard. <button id="clearSamples" type="button">Remove samples</button></div>
+<section class="stats" aria-label="Monthly summary">
+<article class="stat featured"><div class="stat-icon" data-icon="wallet"></div><div class="stat-label">Monthly spending</div><div class="number" id="total">$0.00</div><div class="stat-note" id="comparison">No previous month data</div></article>
+<article class="stat"><div class="stat-icon" data-icon="receipt"></div><div class="stat-label">Transactions</div><div class="number" id="count">0</div><div class="stat-note">Expenses this month</div></article>
+<article class="stat"><div class="stat-icon" data-icon="layers"></div><div class="stat-label">Top category</div><div class="number category-number" id="topcat">—</div><div class="stat-note" id="topshare">No spending yet</div></article>
+</section>
+<section class="panels">
+<article class="panel trend"><div class="panel-head"><div><div class="eyebrow">SPENDING ACTIVITY</div><h2>Monthly trend</h2></div><span class="tag">Last 6 months</span></div><div id="chart" class="chart"></div></article>
+<article class="panel breakdown" id="categories"><div class="eyebrow">BREAKDOWN</div><h2>By category</h2><div id="donut" class="donut"><div><strong id="donutTotal">$0</strong><small>MONTH TOTAL</small></div></div><div id="legend" class="legend"></div></article>
+</section>
+<section class="panel transactions" id="transactions"><div class="panel-head"><div><div class="eyebrow">EXPENSE LOG</div><h2>Transactions</h2></div><select id="filter" aria-label="Filter by category"><option value="">All categories</option></select></div><div class="table-wrap"><table><thead><tr><th>Expense</th><th>Category</th><th>Date</th><th>Amount</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="rows"></tbody></table></div><p id="empty" class="empty" hidden>No expenses for this selection. Add an expense to get started.</p></section>
+<footer>Spendwise <span>•</span> Your data stays on this device</footer>
+</main></div>
+<dialog id="editor"><form id="expenseForm"><div class="dialog-head"><div><div class="eyebrow">EXPENSE DETAILS</div><h2 id="dialogTitle">Add expense</h2></div><button type="button" class="icon-btn" id="close" aria-label="Close">×</button></div>
+<label>Expense name<input id="name" required maxlength="80" placeholder="e.g. Grocery shopping"></label>
+<label>Amount ($)<input id="amount" type="number" required min="0.01" max="999999999" step="0.01" placeholder="0.00"></label>
+<label>Category<select id="category" required></select></label>
+<label>Date<input id="date" type="date" required></label>
+<div class="dialog-actions"><button type="button" class="secondary" id="cancel">Cancel</button><button class="primary" type="submit">Save expense</button></div></form></dialog>
+<dialog id="confirm"><form method="dialog"><h2>Delete expense?</h2><p id="confirmText"></p><div class="dialog-actions"><button class="secondary" value="cancel">Cancel</button><button class="danger" value="delete">Delete</button></div></form></dialog>
+<dialog id="sampleConfirm"><form method="dialog"><h2>Remove sample expenses?</h2><p>Your own expenses and edited samples will be kept.</p><div class="dialog-actions"><button class="secondary" value="cancel">Cancel</button><button class="danger" value="remove">Remove samples</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div><script src="app.js"></script>
+</body></html>
